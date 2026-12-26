@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="uk">
 
 <head>
     <meta charset="UTF-8">
@@ -25,12 +25,10 @@
                 <span class="bar"></span>
             </div>
         </div>
-
-
     </header>
 
     <div class="for-burger-menu">
-        <ul class="nav nav-burger" id="nav">
+        <ul class="nav nav-burger" id="nav-burger">
             <li> <a href="#" class="nav-link" data-target="section-table">Концерти</a> </li>
             <li> <a href="#" class="nav-link" data-target="section-members">Учасники</a> </li>
             <li> <a href="#" class="nav-link" data-target="section-history">Про гурт</a> </li>
@@ -90,8 +88,6 @@
 
         <h2 id="section-members">Учасники гурту</h2>
         <div class="group-members">
-
-
             <div class="card">
                 <img loading="lazy" width="300" height="250" src="frontend/img/md_azzfbm_7058685fc775b9cf662f22e9619003593b217a66.jpg" alt="member-maksim">
                 <p>Максим — гітара</p>
@@ -176,7 +172,6 @@
                     referrerpolicy="no-referrer-when-downgrade"></iframe>
             </div>
         </div>
-
     </section>
 
     <footer>
@@ -202,24 +197,23 @@
             <h3>Оформлення квитка</h3>
 
             <form id="ticket-form" method="get">
-
                 <div class="input-group">
-                    <label>Ім'я</label>
+                    <label for="popup-name">Ім'я</label>
                     <input type="text" name="fname" id="popup-name" required>
                 </div>
 
                 <div class="input-group">
-                    <label>Email</label>
+                    <label for="popup-email">Email</label>
                     <input type="email" name="email" id="popup-email" required>
                 </div>
 
                 <div class="input-group">
-                    <label>Кількість</label>
-                    <input type="text" name="amount" id="popup-count" inputmode="numeric" pattern="[0-9]*" required>
+                    <label for="popup-count">Кількість</label>
+                    <input type="number" name="amount" id="popup-count" min="1" max="10" value="1" required>
                 </div>
 
                 <div class="input-group">
-                    <label>Місто</label>
+                    <label for="popup-city">Місто</label>
                     <select id="popup-city" name="city">
                         <option>Київ</option>
                         <option>Львів</option>
@@ -229,15 +223,14 @@
                 </div>
 
                 <button type="submit" class="submit-btn">Підтвердити</button>
+            </form>
         </div>
     </div>
+
     <script src="./frontend/index.js"></script>
-
     <script>
-
         let date = new Date().getFullYear();
         document.getElementById("year").innerText = date;
-
     </script>
 </body>
 
