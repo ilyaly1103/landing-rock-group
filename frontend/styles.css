@@ -58,7 +58,6 @@ header {
     padding: 0;
     margin: 0 auto;
     font-size: 18px;
-
 }
 
 .nav {
@@ -102,10 +101,14 @@ header {
 }
 
 .for-burger-menu {
-    background-color: rgb(0, 0, 0, 0.9);
-    position: absolute;
+    background-color: rgba(10, 10, 12, 0.98);
+    backdrop-filter: blur(8px);
+    position: fixed;
+    top: 80px;
+    left: 0;
     width: 100%;
-    height: 100vh;
+    height: calc(100vh - 80px);
+    z-index: 100;
     transform: translateX(-100%);
     transition: all 0.4s ease-in-out;
 }
@@ -119,7 +122,7 @@ header {
     color: white;
     font-family: FedraSansProNormal;
     font-size: 16px;
-    padding: 9%
+    padding: 9%;
 }
 
 .container-rock h1 {
@@ -282,7 +285,7 @@ h2 {
     color: white;
 }
 
-.container-history > div{
+.container-history > div {
     max-width: 1200px;
     margin: 0 auto;
 }
@@ -364,7 +367,6 @@ textarea {
     grid-area: 1 / 1 / 3 / 2;
 }
 
-
 .container-contact label {
     display: block;
     padding: 10px 0;
@@ -432,7 +434,6 @@ textarea {
     height: 400px;
 }
 
-
 footer {
     background-color: #0a0a0a;
     color: white;
@@ -475,8 +476,6 @@ footer p {
     padding: 15px 45px;
 }
 
-
-
 .shadow {
     position: fixed;
     display: none;
@@ -484,10 +483,10 @@ footer p {
     align-items: center;
     width: 100%;
     height: 100%;
-    background-color: rgba(255, 255, 255, 0.15);
+    background-color: rgba(0, 0, 0, 0.7);
     bottom: 0;
+    z-index: 200;
 }
-
 
 .pop-up {
     display: flex;
@@ -496,19 +495,20 @@ footer p {
     align-items: center;
     position: relative;
     width: 40%;
+    max-width: 460px;
     height: auto;
     background-color: #161A22;
     border: #FC285D 3px solid;
     border-radius: 10px;
     font-family: FedraSansProNormal;
     color: white;
-    padding-bottom: 25px;
+    padding: 15px 0 30px 0;
 }
 
 .pop-up>button {
     position: absolute;
-    right: 5px;
-    top: 0;
+    right: 12px;
+    top: 6px;
     background: none;
     border: none;
     color: #FC285D;
@@ -523,71 +523,61 @@ footer p {
 
 .pop-up label {
     display: block;
+    font-size: 14px;
 }
 
 .pop-up form {
     display: flex;
     flex-direction: column;
     align-items: center;
+    width: 100%;
 }
 
 .pop-up .input-group {
-    padding: 15px;
-    padding-left: 0;
+    width: 80%;
+    padding: 10px 0;
 }
 
 .pop-up .input-group:last-of-type {
-    padding-bottom: 30px;
+    padding-bottom: 24px;
 }
 
-.pop-up .input-group input {
-    height: 25px;
+.pop-up .input-group input,
+.pop-up select {
+    width: 100%;
+    height: 38px;
+    box-sizing: border-box;
     background-color: #1B1E28;
     border: rgb(76, 76, 76) 1px solid;
-    border-radius: 10px;
+    border-radius: 8px;
     color: white;
-    padding-left: 5px;
+    padding: 0 10px;
+    margin-top: 6px;
     font-family: FedraSansProNormal;
+    font-size: 15px;
 }
 
-.pop-up .input-group input:focus {
+.pop-up .input-group input:focus,
+.pop-up select:focus {
     outline: white 1px solid;
     border: none;
 }
 
 .pop-up .submit-btn {
-    width: 90%;
-    height: 30px;
+    width: 80%;
+    height: 44px;
     color: white;
     background-color: #FC285D;
-    font-family: FedraSansProMedium;
+    font-family: FedraSansProBold;
+    font-size: 16px;
     border: none;
-    border-radius: 10px;
+    border-radius: 8px;
     cursor: pointer;
     transition: 0.2s;
 }
 
 .pop-up .submit-btn:hover {
-    background: none;
-    border: white 1px solid;
-}
-
-.pop-up .input-group:last-of-type {
-    min-width: 95%;
-}
-
-.pop-up select {
-    width: 100%;
-    height: 30px;
-    background-color: #1B1E28;
-    border: rgb(76, 76, 76) 1px solid;
-    border-radius: 10px;
-    color: white;
-}
-
-.pop-up select:focus {
-    outline: white 1px solid;
-    border: none;
+    background-color: #e01e4f;
 }
 
 @media (max-width: 768px) {
@@ -598,18 +588,20 @@ footer p {
     .nav-burger.active {
         text-align: center;
         display: block;
+        margin-top: 30px;
     }
 
     .nav-burger.active li {
         display: block;
-        padding: 5px;
+        padding: 15px 0;
+        font-size: 22px;
     }
 
     .for-burger-menu.active {
         display: flex;
         flex-direction: column;
         align-items: center;
-        justify-content: left;
+        justify-content: flex-start;
         transform: translateX(0);
     }
 
@@ -715,7 +707,7 @@ footer p {
         height: 300px;
     }
 
-    .container-map{
+    .container-map {
         padding-bottom: 40px;
     }
 
@@ -738,7 +730,7 @@ footer p {
 
     .container-table-group table button {
         width: 170px;
-        height: 30px;
+        height: 44px;
     }
 
     .container-history img {
@@ -758,12 +750,10 @@ footer p {
         gap: 20px;
     }
 
-
     .container-contact,
     .container-map {
         grid-area: auto;
     }
-
 
     .container-map {
         height: 350px;
@@ -772,7 +762,6 @@ footer p {
     .container-map iframe {
         height: 300px;
     }
-
 
     footer>div>ul {
         flex-wrap: wrap;
@@ -788,11 +777,9 @@ footer p {
     footer p {
         padding-left: 0;
     }
-
 }
 
-@media (max-width:1300px) {
-
+@media (max-width: 1300px) {
     .container-contact>form>div:first-of-type {
         display: block;
     }
@@ -800,5 +787,4 @@ footer p {
     .container-contact input {
         width: 92%;
     }
-
 }
